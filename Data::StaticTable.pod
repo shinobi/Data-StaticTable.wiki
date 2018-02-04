@@ -4,6 +4,8 @@ A StaticTable allows you to handle bidimensional data in a more natural way
 
 Some features:
 
+=over 
+
 =item Rows starts at 1 (C<Position> is the datatype used to reference row numbers)
 
 =item Columns have header names
@@ -37,7 +39,7 @@ in the table. A StaticTable do not have rows on index 0.
 =head2 Positional features
 
 You can use [n] to get the full Nth row, in the way of a hash of
-B<'Column name' => data>
+B<'Column name'> => data
 
  $Q1[10]<Column3>
 
@@ -60,10 +62,10 @@ would refer to the data in Row 10, with the heading Column3
 Create a StaticTable, by specifying a header (one by one or just by numbers). If
 you use numbers, columns will be automatically named as A, B, C ... Z, AA, AB, ...
 
-This will create a spreadsheet-like table, with numbered rows and labelled
+This will create a spreadsheet-like table, with numbered rows and labeled
 columns.
 
-If you do not provide enough data to fill the last row, empty cels will be
+If you do not provide enough data to fill the last row, empty cells will be
 appended.
 
 =head2 C<method perl>
