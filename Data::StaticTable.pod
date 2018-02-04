@@ -1,6 +1,7 @@
 =head1 Introduction
 
-StaticTable allws you to handle bidimensional data in a more natural way
+A StaticTable allows you to handle bidimensional data in a more natural way
+
 Some features:
 
 =item Rows starts at 1 (C<Position> is the datatype used to reference row numbers)
@@ -8,6 +9,8 @@ Some features:
 =item Columns have header names
 
 =item Any column can work as an index
+
+=back
 
 If the number of elements provided does not suffice to form a
 square or a rectangle, empty cells will be added.
@@ -21,8 +24,6 @@ will be used.
 
 You can get data by rows, columns, and create subsets by taking some
 rows from an existing StaticTable.
-
-=back
 
 =head1 Types
 
