@@ -11,7 +11,7 @@ This document describes briefly how to use these objects
    (
    1,       2,       3,      # Row 1
    "four",  "five",  "six",  # Row 2
-   "seven", "eight", "none", # Row 2
+   "seven", "eight", "none", # Row 3
    Any,     Nil,     "nine"  # Row 4
    )
  );
