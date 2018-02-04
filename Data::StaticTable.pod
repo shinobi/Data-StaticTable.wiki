@@ -1,0 +1,107 @@
+=head1 Introduction
+
+StaticTable allws you to handle bidimensional data in a more natural way
+Some features:
+
+=item Rows starts at 1 (C<Position> is the datatype used to reference row numbers)
+
+=item Columns have header names
+
+=item Any column can work as an index
+
+If the number of elements provided does not suffice to form a
+square or a rectangle, empty cells will be added.
+
+The module provides two classes: C<StaticTable> and C<StaticTable::Query>.
+
+A StaticTable can be populated, but it can not be modified later. To perform
+searchs and create/store indexes, a Query object is provided. You can add
+indexes per column, and perform searches (grep) later. If an index exists, it
+will be used.
+
+You can get data by rows, columns, and create subsets by taking some
+rows from an existing StaticTable.
+
+=back
+
+=head1 Types
+
+=head2 C<Data::StaticTable::Position>
+
+Basically, an integer greater than 0. Used to indicate a row position
+in the table. A StaticTable do not have rows on index 0.
+
+=head1 C<Data::StaticTable> class
+
+=head2 Positional features
+
+You can use [n] to get the full Nth row, in the way of a hash of
+B<'Column name' => data>
+
+ $Q1[10]<Column3>
+
+would refer to the data in Row 10, with the heading Column3
+
+=head2 C<method new>
+
+ my $t = StaticTable.new( 3 , (1 .. 15) );
+ my $t = StaticTable.new(
+    <Column1 Column2 Column3> ,
+    (
+    1, 2, 3,
+    4, 5, 6,
+    7, 8, 9,
+    10,11,12
+    13,14,15
+    )
+ );
+
+Create a StaticTable, by specifying a header (one by one or just by numbers). If
+you use numbers, columns will be automatically named as A, B, C ... Z, AA, AB, ...
+
+This will create a spreadsheet-like table, with numbered rows and labelled
+columns.
+
+If you do not provide enough data to fill the last row, empty cels will be
+appended.
+
+=head2 C<method perl>
+
+Shows a summary of the things contained in the Query object. Used for debugging,
+B<not for serialization>.
+
+=head2 C<method display>
+
+Shows the contents of the StaticTable Used for debugging, B<not for
+serialization>.
+
+=head2 C<method get-cell(Str $column-header, Position $row)>
+
+Retrieves the content of a cell.
+
+=head2 C<method get-column(Str $column-header)>
+
+Retrieves the content of a column like a regular C<List>.
+
+=head2 C<method get-row(Position $row)>
+
+Retrieves the content of a row as a regular C<List>.
+
+=head2 C<method get-shaped-array()>
+
+Retrieves the content of a row as a multiple dimension array.
+
+=head2 C<method elems()>
+
+Retrieves the number of cells in the table
+
+=head2 C<method generate-index(Str $heading)>
+
+Generate a C<Hash>, where the  key is the value of the cell, and the values
+is a list of row numbers (of type C<Data::StaticTable::Position>).
+
+=head2 C<method take(Array[Position] $_rownums)>
+
+Generate a new C<StaticTable>, using a list of row numbers
+(using the type C<Data::StaticTable::Position>)
+
