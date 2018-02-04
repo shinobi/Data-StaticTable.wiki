@@ -53,8 +53,8 @@ This document describes briefly how to use these objects
  say $t3.header; # Prints [A B C D E]
  $q3.add-index('A'); # Searches (grep) on column A will be faster now
 
- # Rows with a column A that has 'e' or 'n', not both
- my Data::StaticTable::Position @r1 = $q3.grep("A", one(rx/n/, rx/e/)); # Row 3
+ # Rows with a column A that has 'e' AND 'n', at the same time
+ my Data::StaticTable::Position @r1 = $q3.grep("A", all(rx/n/, rx/e/)); # Rows 1 and 2
 
  # Rows with a column C that has 'y'
  my Data::StaticTable::Position @r2 = $q3.grep('C', rx/y/); # Rows 3 and 5
