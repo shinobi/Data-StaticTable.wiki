@@ -6,7 +6,7 @@ Some features:
 
 =over 
 
-=item Rows starts at 1 (C<Position> is the datatype used to reference row numbers)
+=item Rows starts at 1 (C<Data::StaticTable::Position> is the datatype used to reference row numbers)
 
 =item Columns have header names
 
@@ -40,6 +40,17 @@ in the table. A StaticTable do not have rows on index 0.
 
 You can use [n] to get the full Nth row, in the way of a hash of
 B<'Column name'> => data
+
+
+So, for example 
+
+ $Q1[1]
+
+Could return a hash like
+
+ {Column1 => 10, Column2 => 200.4, Column3 => 450}
+
+And a call like 
 
  $Q1[10]<Column3>
 
@@ -78,19 +89,19 @@ B<not for serialization>.
 Shows the contents of the StaticTable Used for debugging, B<not for
 serialization>.
 
-=head2 C<method get-cell(Str $column-header, Position $row)>
+=head2 C<method cell(Str $column-header, Position $row)>
 
 Retrieves the content of a cell.
 
-=head2 C<method get-column(Str $column-header)>
+=head2 C<method column(Str $column-header)>
 
 Retrieves the content of a column like a regular C<List>.
 
-=head2 C<method get-row(Position $row)>
+=head2 C<method row(Position $row)>
 
 Retrieves the content of a row as a regular C<List>.
 
-=head2 C<method get-shaped-array()>
+=head2 C<method shaped-array()>
 
 Retrieves the content of a row as a multiple dimension array.
 
