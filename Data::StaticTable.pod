@@ -71,7 +71,7 @@ would refer to the data in Row 10, with the heading Column3
  );
 
 Create a StaticTable, by specifying a header (one by one or just by numbers). If
-you use numbers, columns will be automatically named as A, B, C ... Z, AA, AB, ...
+you a number, this number of columns will be used, and automatically named as A, B, C ... Z, AA, AB, ...
 
 This will create a spreadsheet-like table, with numbered rows and labeled
 columns.
