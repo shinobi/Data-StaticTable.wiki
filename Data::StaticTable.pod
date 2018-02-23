@@ -81,7 +81,7 @@ appended.
 
 =head2 C<method perl>
 
-Shows a summary of the things contained in the Query object. Used for debugging,
+Shows a summary of the things contained in the StaticTable object. Used for debugging,
 B<not for serialization>.
 
 =head2 C<method display>
