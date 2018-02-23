@@ -29,7 +29,7 @@ This document describes briefly how to use these objects
  say $t1.cell("Col2", 4).defined; # Prints False
  say $t1.cell("Col3", 4).defined; # Prints True
 
- say $t1[1];         # Prints {Col1 => 1, Col2 => 2, Col3 => 3}
+ say $t1[1];     # Prints {Col1 => 1, Col2 => 2, Col3 => 3}
  say $t1.row(1); # Prints (1 2 3)
 
  my Data::StaticTable::Position @rowlist = (1,3);
@@ -50,7 +50,7 @@ This document describes briefly how to use these objects
  );
  # Query object
  my $q3 = Data::StaticTable::Query.new($t3);
- say $t3.header; # Prints [A B C D E]
+ say $t3.header;     # Prints [A B C D E]
  $q3.add-index('A'); # Searches (grep) on column A will be faster now
 
  # Rows with a column A that has 'e' AND 'n', at the same time
@@ -60,5 +60,6 @@ This document describes briefly how to use these objects
  my Data::StaticTable::Position @r2 = $q3.grep('C', rx/y/); # Rows 3 and 5
 
  my $t4 = $t3.take(@r2); # Table $t4 is $t3 with rows 3 and 5 only
- say $t4.display;  # Display contents of $t4
+ say $t4.display;        # Display contents of $t4
 
+           
