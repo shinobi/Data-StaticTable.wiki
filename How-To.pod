@@ -4,7 +4,7 @@ For more examples, look at the code in the t/ directory.
 
 This document describes briefly how to use these objects
 
-=head2 Basic usage
+=head2 Basic use
 
  my $t1 = Data::StaticTable.new(
    <Col1    Col2     Col3>,
