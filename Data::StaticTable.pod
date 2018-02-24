@@ -92,7 +92,7 @@ This constructor can be called like this
     (7,8,9)
  )
 
- There is a set of named parameters usable in this constructor
+There is a set of named parameters usable in this constructor
 
  my $t = StaticTable.new(@ArrayOfArrays):data-has-header
 
