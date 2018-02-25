@@ -86,13 +86,26 @@ a row. The StaticTable will acommodate the values as best as possible, adding
 empty values or discarding values that go beyond the boundaries, or data
 that is not prepared appropiately
 
-This constructor can be called like this
+This constructor can be called like this, using an Array of Arrays
 
  my $t = StaticTable.new(
     (1,2,3),
     (4,5,6),
     (7,8,9)
- )
+ );
+
+For a Array of Hashes, you can call it like this
+
+ my $t = StaticTable.new(
+    [
+       { name => 'Eggplant', color => 'aubergine',        type => 'vegetal'                  },
+       { name => 'Egg',      color => ('white', 'beige'), type => 'animal'                   },
+       { name => 'Banana',   color => 'yellow',           type => 'fruit'                    },
+       { name => 'Avocado',  color => 'green',            type => 'fruit',   class => 'Hass' } 
+    ]
+ );
+
+I<(Note the use of brackets, we needed to be explicitly pass an Array of Hashes)>
 
 There is a set of named parameters usable in this constructor
 
@@ -108,11 +121,11 @@ found. The most populated will be the first columns. Any row that is not a
 hash will be discarded
 
  my $t = StaticTable.new(
-   @ArrayOfArrays, rejected-data => %rejected
+   @ArrayOfArrays, rejected-data => %rejected # <--- Please note, rejected is a hash
  ):data-has-header
 
  my $t = StaticTable.new(
-   @ArrayOfHashes, rejected-data => @rejected
+   @ArrayOfHashes, rejected-data => @rejected # <--- In this case, rejected is an array
  ):set-of-hashes
 
 In these cases, you can recover all the data that was discarded
