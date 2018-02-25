@@ -79,6 +79,8 @@ columns.
 If you do not provide enough data to fill the last row, empty cells will be
 appended.
 
+=head3 The rowset constructor
+
 You can also create a StaticTable from an array, with each element representing
 a row. The StaticTable will acommodate the values as best as possible, adding
 empty values or discarding values that go beyond the boundaries, or data
