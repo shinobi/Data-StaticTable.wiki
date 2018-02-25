@@ -97,15 +97,15 @@ This constructor can be called like this, using an Array of Arrays
 For a Array of Hashes, you can call it like this
 
  my $t = StaticTable.new(
-    [
-       { name => 'Eggplant', color => 'aubergine',        type => 'vegetal'                  },
-       { name => 'Egg',      color => ('white', 'beige'), type => 'animal'                   },
-       { name => 'Banana',   color => 'yellow',           type => 'fruit'                    },
-       { name => 'Avocado',  color => 'green',            type => 'fruit',   class => 'Hass' } 
-    ]
+ [
+  { name => 'Eggplant', color => 'aubergine',        type => 'vegetal'                  },
+  { name => 'Egg',      color => ('white', 'beige'), type => 'animal'                   },
+  { name => 'Banana',   color => 'yellow',           type => 'fruit'                    },
+  { name => 'Avocado',  color => 'green',            type => 'fruit',   class => 'Hass' } 
+ ]
  );
 
-I<(Note the use of brackets, we needed to be explicitly pass an Array of Hashes)>
+I<(Note the use of brackets, we needed to explicitly pass an Array of Hashes)>
 
 There is a set of named parameters usable in this constructor
 
