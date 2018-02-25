@@ -62,7 +62,7 @@ This document describes briefly how to use these objects
  my $t4 = $t3.take(@r2); # Table $t4 is $t3 with rows 3 and 5 only
  say $t4.display;        # Display contents of $t4
 
-=head2 Rowset based constructors           
+=head2 Rowset based constructor           
 
  # Simple rowset constructor, each array is a full row
  my $t5 = Data::StaticTable.new(
