@@ -98,10 +98,10 @@ For a Array of Hashes, you can call it like this
 
  my $t = StaticTable.new(
  [
-  { name => 'Eggplant', color => 'aubergine',        type => 'vegetal'                  },
-  { name => 'Egg',      color => ('white', 'beige'), type => 'animal'                   },
-  { name => 'Banana',   color => 'yellow',           type => 'fruit'                    },
-  { name => 'Avocado',  color => 'green',            type => 'fruit',   class => 'Hass' } 
+  { name => 'Eggplant', color => 'aubergine', type => 'vegetal' },
+  { name => 'Egg', color => ('white', 'beige'), type => 'animal' },
+  { name => 'Banana', color => 'yellow', type => 'fruit' },
+  { name => 'Avocado', color => 'green', type => 'fruit',  class => 'Hass' } 
  ]
  );
 
@@ -112,7 +112,7 @@ There is a set of named parameters usable in this constructor
  my $t = StaticTable.new(@ArrayOfArrays):data-has-header
 
 This will use the first row as header. Any value that falls outside the column
-boudaries will be discarded.
+boundaries determined by the header will be discarded in each row.
 
  my $t = StaticTable.new(@ArrayOfHashes):set-of-hashes
 
@@ -121,11 +121,11 @@ found. The most populated will be the first columns. Any row that is not a
 hash will be discarded
 
  my $t = StaticTable.new(
-   @ArrayOfArrays, rejected-data => %rejected # <--- Please note, rejected is a hash
+   @ArrayOfArrays, rejected-data => %rejected # <--- Note, rejected is a hash
  ):data-has-header
 
  my $t = StaticTable.new(
-   @ArrayOfHashes, rejected-data => @rejected # <--- In this case, rejected is an array
+   @ArrayOfHashes, rejected-data => @rejected # <--- rejected is an array
  ):set-of-hashes
 
 In these cases, you can recover all the data that was discarded
