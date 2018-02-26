@@ -44,7 +44,7 @@ B<'Column name'> => data
 
 So, for example 
 
- $Q1[1]
+ $t1[1]
 
 Could return a hash like
 
@@ -52,7 +52,7 @@ Could return a hash like
 
 And a call like 
 
- $Q1[10]<Column3>
+ $t1[10]<Column3>
 
 would refer to the data in Row 10, with the heading Column3
 
