@@ -44,7 +44,7 @@ B<'Column name'> => data
 
 So, for example 
 
- $t1[1]
+ $t[1]
 
 Could return a hash like
 
@@ -52,14 +52,22 @@ Could return a hash like
 
 And a call like 
 
- $t1[10]<Column3>
+ $t[10]<Column3>
 
 would refer to the data in Row 10, with the heading Column3
 
 =head2 C<method new>
 
- my $t = StaticTable.new( 3 , (1 .. 15) );
- my $t = StaticTable.new(
+Depending on how your data is ordered, you can use the 2 B<flat array> constructors or a B<rowset> constructor.
+
+B<Flat array> allows you to pass a long one dimensional array and order it in rows and columns, by specifiying a header. You can pass an array of string to specify the column names, or just a number of columns if you don't care about the column names.
+
+B<Rowset> works when your data is already bidimensional, and it can include a first row as header. In the case that your rows contains a hash, you can tell the constructor, and it will take the hash keys to create a header with the appropiate column names. In this case, any row that does not contain a hash will be discarded. But dont worry, you can always recover any discarded data later.
+
+=head3 The flat array constructor
+
+ my $t1 = StaticTable.new( 3 , (1 .. 15) );
+ my $t2 = StaticTable.new(
     <Column1 Column2 Column3> ,
     (
     1, 2, 3,
@@ -70,14 +78,19 @@ would refer to the data in Row 10, with the heading Column3
     )
  );
 
-Create a StaticTable, by specifying a header (one by one or just by numbers). If
-you a number, this number of columns will be used, and automatically named as A, B, C ... Z, AA, AB, ...
 
-This will create a spreadsheet-like table, with numbered rows and labeled
-columns.
+This will create a spreadsheet-like table, with numbered rows and labeled columns.
+
+In the case of C<$t1>, since the first parameter is a number, it will have columns named automatically, as C<A>, C<B>, C<C>... etc.
+
+C<$t2> has an array as the first parameter. So it will have three columns labeled C<Column1>, C<Column2> and C<Column3>.
+
+You just need to provide an array to fill the table. The rows and columns will be automatically cut and filled in a number of rows.
 
 If you do not provide enough data to fill the last row, empty cells will be
 appended.
+
+If you already have your data ordered in an array of arrays, use the rowset constructor described below.
 
 =head3 The rowset constructor
 
@@ -120,15 +133,36 @@ This will consider each row as a hash, and will create columns for each key
 found. The most populated will be the first columns. Any row that is not a 
 hash will be discarded
 
- my $t = StaticTable.new(
+=head3 Recovering discarded data
+
+In some situations, some data can be rejected from your original array passed to the constructor. This will happen
+in two cases, using the rowset constructor:
+
+=over 4
+
+=item You specified C<:data-has-header> but there are rows longer that the lenght of the header. So, if your first row had 4 elements, any row with more that 4 elements will be cut and the extra elements will be rejected
+
+=item You specified C<:set-of-hashes> but there are rows that does not contain hashes. All these rows will be rejected too.
+
+=back
+
+For recovering discarded data from an Array of Arrays:
+
+ my %rejected;
+ my $tAoA = StaticTable.new(
    @ArrayOfArrays, rejected-data => %rejected # <--- Note, rejected is a hash
  ):data-has-header
 
- my $t = StaticTable.new(
+In this case, C<%rejected> is a hash where the key is the row from where the data was discarded, pointing to an array of the elements discarded in that row.
+
+For recovering discarded data from an Array of Hashes:
+
+ my @rejected;
+ my $tAoH = StaticTable.new(
    @ArrayOfHashes, rejected-data => @rejected # <--- rejected is an array
  ):set-of-hashes
 
-In these cases, you can recover all the data that was discarded
+In this case, C<@rejected> will have a list of all the rejected rows.
 
 =head2 C<method perl>
 
