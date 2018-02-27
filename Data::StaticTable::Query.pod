@@ -42,7 +42,7 @@ regular expression matches.
 
 You can not only use a regxep, but a C<Junction> or C<Regex> elements.
 
-=head2 C<method add-index($column-heading>
+=head2 C<method add-index($column-heading)>
 
 Creates a new index, and it will return a score indicating the index quality. Values of 1, or very close to zero are the less ideals.
 
