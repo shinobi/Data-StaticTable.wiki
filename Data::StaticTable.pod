@@ -299,7 +299,7 @@ a lot of rownums.
 
 You can combine this with C<generate-index>
 
- my $i-Status = $t.generate-index("Status");
+ my %i-Status = $t.generate-index("Status");
  # We want a new table with rows where Status = "Open"
  my $t-open = $t.take(%i-Status<Open>);
  # We want another where Status = "Awaiting feedback"
