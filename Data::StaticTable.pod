@@ -308,3 +308,4 @@ You can combine this with C<generate-index>
 Also works with the C<grep> method from the C<StaticTable::Query> object. This
 allows to you do more complex searches in the columns.
 
+An identical, but slurpy version of this method is also available for convenience.
