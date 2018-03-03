@@ -235,7 +235,7 @@ Example:
 
 =head2 C<method perl>
 
-Display the representation of the StaticTable. Can be used for serialization.
+Returns a representation of the StaticTable. Can be used for serialization.
 
 =head2 C<method clone>
 
@@ -250,7 +250,7 @@ debugging, B<not for serialization>.
 It would look like this:
 
  A   B   C
- ⋯  ⋯  ⋯
+ -  -  -
  [1] [2] [3]
  [4] [5] [6]
  [7] [8] [9]
@@ -271,7 +271,7 @@ Retrieves the content of a row as a regular C<List>.
 
 =head2 C<method shaped-array()>
 
-Retrieves the content of a row as a multiple dimension array.
+Retrieves the content of the table as a multiple dimension array.
 
 =head2 C<method elems()>
 
@@ -279,10 +279,32 @@ Retrieves the number of cells in the table
 
 =head2 C<method generate-index(Str $heading)>
 
-Generate a C<Hash>, where the  key is the value of the cell, and the values
+Generate a C<Hash>, where the key is the value of the cell, and the value
 is a list of row numbers (of type C<Data::StaticTable::Position>).
 
-=head2 C<method take(Array[Position] $_rownums)>
+=head2 C<method take(@rownums where .all ~~ Position)>
 
 Generate a new C<StaticTable>, using a list of row numbers
 (using the type C<Data::StaticTable::Position>)
+
+The order of the rows will be kept, and you can consider repeated rows. You can
+use .uniq and .sort on the row numbers list. A sorted, unique list will make
+the construction of the new table B<faster>. Consider this is you want to use
+a lot of rownums.
+
+ #-- Order and repeated rows will be kept
+ my $new-t1 = $t.take(@list);
+ #-- Consider this if @list is big, not sorted and has repeated elements
+ my $new-t2 = $t.take(@list.uniq.sort)
+
+You can combine this with C<generate-index>
+
+ my $i-Status = $t.generate-index("Status");
+ # We want a new table with rows where Status = "Open"
+ my $t-open = $t.take(%i-Status<Open>);
+ # We want another where Status = "Awaiting feedback"
+ my $t-waiting = $t.take(%i-Status{'Awaiting feedback'});
+
+Also works with the C<grep> method from the C<StaticTable::Query> object. This
+allows to you do more complex searches in the columns.
+
