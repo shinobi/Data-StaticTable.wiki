@@ -4,7 +4,7 @@ If you need to use B<Text::CSV>, the L<rowset constructor|https://github.com/shi
  
  use Text::CSV;
  use Data::StaticTable;
- my $t1 := Data::StaticTable.new( csv(in => "myfile.csv") ):data-has-header;
+ my $t1 = Data::StaticTable.new( csv(in => "myfile.csv") ):data-has-header;
 
 You will probably have to use C<:data-has-header>. Just make sure that the B<first line> in the csv has this header. 
 Depending on how your csv is constructed, you might lose data if, for example, you have rows with more elements that the ones in your header. If you want to recover them, change the code to this:
@@ -12,7 +12,7 @@ Depending on how your csv is constructed, you might lose data if, for example, y
  use Text::CSV;
  use Data::StaticTable;
  my %rejected;
- my $t1 := Data::StaticTable.new( 
+ my $t1 = Data::StaticTable.new( 
    csv(in => "myfile.csv"), 
    rejected-data => %rejected 
  ):data-has-header;
