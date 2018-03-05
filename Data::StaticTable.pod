@@ -69,7 +69,7 @@ And a call like
 
 would refer to the data in Row 10, with the heading Column3
 
-=head3 the C<ci> hash
+=head3 The C<ci> hash
 
 On construction, a public hash called C<ci> (short for B<c>olumn B<i>ndex) is
 created. If for some reason, you need to refer the columns by number instead of
@@ -297,7 +297,7 @@ a lot of rownums.
  #-- Consider this if @list is big, not sorted and has repeated elements
  my $new-t2 = $t.take(@list.uniq.sort)
 
-You can combine this with C<generate-index>
+You can combine this with C<L<generate-index|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable#method-generate-indexstr-heading>>
 
  my %i-Status = $t.generate-index("Status");
  # We want a new table with rows where Status = "Open"
@@ -305,7 +305,7 @@ You can combine this with C<generate-index>
  # We want another where Status = "Awaiting feedback"
  my $t-waiting = $t.take(%i-Status{'Awaiting feedback'});
 
-Also works with the C<grep> method from the C<StaticTable::Query> object. This
+Also works with the C<L<grep|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable::Query#method-grepmu-matcher-where----regex-_-true--str-heading-bool-h--true-bool-n--false-bool-r--false-bool-nr--false-bool-nh--false>> method from the C<StaticTable::Query> object. This
 allows to you do more complex searches in the columns.
 
 An identical, but slurpy version of this method is also available for convenience.
