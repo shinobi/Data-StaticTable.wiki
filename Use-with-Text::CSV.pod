@@ -12,6 +12,9 @@ Depending on how your csv is constructed, you might lose data if, for example, y
  use Text::CSV;
  use Data::StaticTable;
  my %rejected;
- my $t1 := Data::StaticTable.new( csv(in => "myfile.csv"), rejected-data => %rejected ):data-has-header;
+ my $t1 := Data::StaticTable.new( 
+   csv(in => "myfile.csv"), 
+   rejected-data => %rejected 
+ ):data-has-header;
 
 The C<%rejected> hash will have the row number where the data was discarded as the B<key>, and the B<value> will contain an array with all the rejected elements for that row.
