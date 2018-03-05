@@ -61,7 +61,7 @@ Examples of Regexp and Junctions:
  # Get the rownumbers where the column 'A' contains 'n' and 'e'
  my Data::StaticTable::Position @rs2 = $q.grep(all(rx/n/, rx/e/), "A"):n;
 
-When you use the flag C<:n>, you can use these results later with the method C<take>
+When you use the flag C<:n>, you can use these results later with the method  C<L<take|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable#method-takerownums-where-all--position>>
 
 =head3 Flags
 
@@ -89,7 +89,7 @@ Consider this StaticTable and its Query:
 
 Returns only the row numbers.
 
-This is very useful to combine with the C<take> method.
+This is very useful to combine with the C<L<take|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable#method-takerownums-where-all--position>> method.
 
  my @a = $q.grep(all(rx/US/, rx/RU/), 'Countries'):n;
  # Result: The array (2, 6)
@@ -151,9 +151,9 @@ Nevertheless, even an index with a score 1 will help.
 
 Example:
 
- my $q1 = Data::StaticTable::Query.new($t); #-- Creates index and ...
+ my $q1 = Data::StaticTable::Query.new($t); #-- Creates the query object and ...
  $q1.add-index('Address');                  #-- indexes the column 'Address'
 
 
-When an index is created, it is used automatically in any further C<grep> calls.
+When an index is created, it is used automatically in any further C<L<grep|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable::Query#method-grepmu-matcher-where----regex-_-true--str-heading-bool-h--true-bool-n--false-bool-r--false-bool-nr--false-bool-nh--false>> calls.
 
