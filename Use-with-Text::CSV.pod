@@ -1,6 +1,6 @@
 =head1 Text::CSV
 
-If you need to use B<Text::CSV>, the rowset constructor will help you on this.
+If you need to use B<Text::CSV>, the L<rowset constructor|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable#the-rowset-constructor> will help you on this.
  
  use Text::CSV;
  use Data::StaticTable;
