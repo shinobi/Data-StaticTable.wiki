@@ -38,11 +38,11 @@ B<Note:> This value will contain I<the complete> StaticTable for this index.
 
 =head2 C<method keys>
 
-Returns the name of the columns indexed.
+Returns the names of the columns indexed. The order can not be guaranteed. Use C<.sort> if you need the same order.
 
 =head2 C<method values>
 
-Returns the values indexed.
+Returns the values indexed. 
 
 =head2 C<method kv>
 
