@@ -29,8 +29,8 @@ This sub will take care of saving a StaticTable using Text::CSV.
  use Data::StaticTable;
  
  sub save-to-csv(StaticTable $st, Str $filename) {
-    my @csvdata = $st.shaped-array();
-    unshift @csvdata, $st.header;
+    my @csvdata = $st.shaped-array(); # Get all data
+    unshift @csvdata, $st.header;     # Add the header at the top
     csv(
         in => @csvdata, out=>$filename, 
         separator=>";", quote_char=>'"', escape_char=>"\\"        
