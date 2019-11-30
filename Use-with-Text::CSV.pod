@@ -1,5 +1,7 @@
 =head1 Text::CSV
 
+=head2 Reading
+
 If you need to use B<Text::CSV>, the L<rowset constructor|https://github.com/shinobi/Data-StaticTable/wiki/Data::StaticTable#the-rowset-constructor> will help you on this.
  
  use Text::CSV;
@@ -18,3 +20,14 @@ Depending on how your csv is constructed, you might lose data if, for example, y
  ):data-has-header;
 
 The C<%rejected> hash will have the row number where the data was discarded as the B<key>, and the B<value> will contain an array with all the rejected elements for that row.
+
+=head2 Saving
+
+This will suffice 
+
+ sub save-to-csv(StaticTable $st, Str $filename) {
+    csv(
+        in => |$st.header,|$st.shaped-array(), out=>$filename, 
+        separator=>";", quote_char=>'"', escape_char=>"\\"        
+    );
+ }
