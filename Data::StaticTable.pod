@@ -87,6 +87,12 @@ Or by using the C<ci> hash
  my $val1 = $t.cell($t.ci<2>, 3);
  my $val2 = $t[3]{$t.ci<2>};
 
+=head2 C<@header>
+
+The table has a public member that contains the header in the shape of an array.
+
+ my @column_names = $t1.header;
+
 =head2 C<method new>
 
 Depending on how your source data is organized, you can use the 2 B<flat array>
