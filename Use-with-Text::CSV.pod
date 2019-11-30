@@ -23,14 +23,16 @@ The C<%rejected> hash will have the row number where the data was discarded as t
 
 =head2 Saving
 
-This sub will take care of saving any StaticTable using Text::CSV.
+This sub will take care of saving a StaticTable using Text::CSV.
 
  use Text::CSV;
  use Data::StaticTable;
  
  sub save-to-csv(StaticTable $st, Str $filename) {
+    my @csvdata = $st.shaped-array();
+    unshift @csvdata, $st.header;
     csv(
-        in => |$st.header,|$st.shaped-array(), out=>$filename, 
+        in => @csvdata, out=>$filename, 
         separator=>";", quote_char=>'"', escape_char=>"\\"        
     );
  }
